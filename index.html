@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERP Snippet Previewer — Preview Your Google Search Result</title>
+  <meta name="description" content="Free SERP snippet previewer: see how your page title, meta description and URL will look in Google search results on desktop and mobile, with character and pixel-width checks.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>SERP Snippet Previewer</h1>
+      <p class="tagline">See how your page will look in Google search results — before you publish.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">Your page details</h2>
+
+      <div class="field">
+        <label for="titleInput">Page title</label>
+        <input type="text" id="titleInput" autocomplete="off"
+               value="Best Budget Running Shoes in Pakistan (2026 Guide)">
+        <div class="meta-row">
+          <span id="titleCount" class="count"></span>
+          <span id="titlePixels" class="count"></span>
+        </div>
+        <p class="hint">Aim for 50–60 characters. Google truncates titles wider than about 600px on desktop.</p>
+      </div>
+
+      <div class="field">
+        <label for="descInput">Meta description</label>
+        <textarea id="descInput" rows="3">Compare the best budget running shoes available in Pakistan with prices, sizes and honest reviews. Free delivery in Lahore, Karachi and Islamabad.</textarea>
+        <div class="meta-row">
+          <span id="descCount" class="count"></span>
+        </div>
+        <p class="hint">Aim for 150–160 characters. Longer descriptions get cut off with an ellipsis.</p>
+      </div>
+
+      <div class="field">
+        <label for="urlInput">Page URL</label>
+        <input type="text" id="urlInput" autocomplete="off" spellcheck="false"
+               value="https://example.com/blog/budget-running-shoes">
+        <p class="hint">Shown in the result as a breadcrumb trail, the way Google displays it.</p>
+      </div>
+
+      <div class="field">
+        <label for="snippetOutput">HTML snippet</label>
+        <pre id="snippetOutput" class="snippet" tabindex="0"></pre>
+        <button type="button" id="copyBtn" class="btn">Copy title + meta description</button>
+        <span id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-heading">
+      <div class="preview-head">
+        <h2 id="preview-heading">Google preview</h2>
+        <div class="toggle" role="group" aria-label="Preview device">
+          <button type="button" id="desktopBtn" class="toggle-btn is-active" aria-pressed="true">Desktop</button>
+          <button type="button" id="mobileBtn" class="toggle-btn" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+
+      <div id="preview" class="preview preview-desktop">
+        <div class="result">
+          <div class="result-top">
+            <span class="favicon" id="faviconLetter" aria-hidden="true">E</span>
+            <span class="result-site">
+              <span class="site-name" id="siteName">example.com</span>
+              <span class="breadcrumb" id="breadcrumb">https://example.com › blog › budget-running-shoes</span>
+            </span>
+          </div>
+          <a href="#" class="result-title" id="resultTitle" onclick="return false"></a>
+          <p class="result-desc" id="resultDesc"></p>
+        </div>
+      </div>
+
+      <ul class="checks" id="checks"></ul>
+
+      <p class="note">This is an approximation of Google's layout. Google may rewrite titles and descriptions, and exact truncation varies by device and query.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/shayaneali">Shayan E Ali</a> with HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
